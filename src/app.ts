@@ -1,5 +1,5 @@
 import express from "express";
-import useGraph from "./services/graph.ai.service.js";
+import runGraph from "./ai/graph.ai.js";
 
 const app = express();
 
@@ -8,7 +8,9 @@ app.get("/health", (req, res) => {
 })
 
 app.post("/use-graph", async (req, res) => {
-  await useGraph("Write an factorial function in javaScript.")
+  const result = await runGraph("Write an factorial function in javaScript.")
+
+  res.send(result)
 })
 
 export default app;
