@@ -31,11 +31,11 @@ const State = Annotation.Root({
   }>({
     reducer: (_, next) => next,
     default: () => ({
-      solution_1_score: 0,
-      solution_2_score: 0,
+      solution_1_MistralAi_score: 0,
+      solution_2_CohereAi_score: 0,
     }),
   }),
-});
+})
 
 // --------------------------------------------------
 // 2. Node that generates two solutions in parallel
@@ -70,8 +70,8 @@ const judgeNode = async (state: typeof State.State) => {
     model: geminiModel,
     tools: [],
     responseFormat: providerStrategy(z.object({
-      solution_1_score: z.number().min(0).max(100),
-      solution_2_score: z.number().min(0).max(100),
+      solution_1_MistralAi_score: z.number().min(0).max(100),
+      solution_1_CohereAi_score: z.number().min(0).max(100),
     }))
   })
 
@@ -109,8 +109,6 @@ export default async function runGraph(userMessage: string) {
   const result = await graph.invoke({
     messages: [new HumanMessage(userMessage)],
   });
-
-  console.log(result);
 
   return {
     problem: userMessage,

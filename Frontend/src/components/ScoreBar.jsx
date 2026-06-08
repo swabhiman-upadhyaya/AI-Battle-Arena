@@ -4,9 +4,9 @@ import React from 'react';
 // We use CSS transitions instead of setTimeout to trigger animation on mount.
 const ScoreBar = React.memo(({ score, color }) => {
   return (
-    <div className="score-bar-track">
+    <div className="h-1.5 bg-[var(--color-border-light)] rounded-full overflow-hidden">
       <div
-        className="score-bar-fill animate-score-bar"
+        className="h-full w-0 rounded-full [animation:scoreBar_1.5s_cubic-bezier(0.4,0,0.2,1)_forwards] [animation-delay:0.2s]"
         style={{
           '--target-width': `${score}%`,
           background: color,
