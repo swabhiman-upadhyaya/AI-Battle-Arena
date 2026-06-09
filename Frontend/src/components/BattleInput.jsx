@@ -20,7 +20,7 @@ const BattleInput = React.memo(({ input, loading, handleInputChange, handleKeyDo
   };
 
   return (
-    <div className="p-[1rem_1.75rem_1.25rem] bg-[var(--color-bg-primary)] border-t border-[var(--color-border-light)] shrink-0">
+    <div className="p-[0.75rem_1rem_1rem] md:p-[1rem_1.75rem_1.25rem] bg-[var(--color-bg-primary)] border-t border-[var(--color-border-light)] shrink-0">
       <div className="max-w-[960px] mx-auto">
         <div className="flex flex-col bg-[var(--color-bg-secondary)] border-[1.5px] border-[var(--color-border-light)] rounded-2xl shadow-[var(--shadow-md)] transition-all duration-200 overflow-hidden focus-within:border-[var(--color-border-focus)] focus-within:shadow-[var(--shadow-focus),var(--shadow-md)]">
           <textarea

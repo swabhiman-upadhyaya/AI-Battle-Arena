@@ -1,5 +1,3 @@
-import { MOCK_RESPONSE } from '../domain/constants';
-
 /**
  * Fetches a battle evaluation from the AI backend.
  * 

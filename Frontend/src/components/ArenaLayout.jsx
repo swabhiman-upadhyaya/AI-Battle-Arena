@@ -16,8 +16,8 @@ const LoadingDots = () => (
 // ─── Message Bubble ───────────────────────────────────────────────────────────
 const UserMessage = ({ text }) => (
   <div className="flex items-start justify-end gap-[0.65rem] [animation:fadeSlideIn_0.45s_cubic-bezier(0.4,0,0.2,1)_both]">
-    <div className="bg-gradient-to-br from-[#5b8dee] to-[#6d7de8] text-white rounded-[20px_20px_6px_20px] p-[0.75rem_1.1rem] max-w-[520px] text-[0.9rem] leading-[1.55] shadow-[0_3px_10px_rgba(91,141,238,0.25)]">
-      <span>{text}</span>
+    <div className="bg-gradient-to-br from-[#5b8dee] to-[#6d7de8] text-white rounded-[20px_20px_6px_20px] p-[0.75rem_1.1rem] max-w-[85%] sm:max-w-[520px] text-[0.9rem] leading-[1.55] shadow-[0_3px_10px_rgba(91,141,238,0.25)]">
+      <span className="break-words">{text}</span>
     </div>
     <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-[#5b8dee] to-[#7c6bf0] flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(91,141,238,0.3)] mt-[2px]">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
@@ -36,7 +36,7 @@ const ResultsSection = ({ data }) => (
       <span>Here are two solutions to your problem, evaluated by our AI judge.</span>
     </div>
 
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <SolutionCard
         title="Solution 1"
         content={data.solution_1}
@@ -75,7 +75,7 @@ const ArenaLayout = ({
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--color-bg-primary)]">
       {/* ── Sidebar ── */}
-      <aside className="w-[240px] min-w-[240px] bg-[var(--color-bg-secondary)] border-r border-[var(--color-border-light)] flex flex-col p-0 shadow-[1px_0_8px_rgba(0,0,0,0.04)]">
+      <aside className="hidden md:flex w-[240px] min-w-[240px] bg-[var(--color-bg-secondary)] border-r border-[var(--color-border-light)] flex-col p-0 shadow-[1px_0_8px_rgba(0,0,0,0.04)]">
         <div className="flex items-center gap-[0.65rem] p-[1.25rem_1.2rem_1rem] border-b border-[var(--color-border-light)]">
           <div className="w-[34px] h-[34px] rounded-[var(--radius-md)] bg-gradient-to-br from-[#5b8dee] to-[#7c6bf0] flex items-center justify-center shadow-[0_3px_8px_rgba(91,141,238,0.3)] shrink-0">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
@@ -128,10 +128,10 @@ const ArenaLayout = ({
       {/* ── Main ── */}
       <main className="flex-1 flex flex-col overflow-hidden bg-[var(--color-bg-primary)] min-w-0">
         {/* Header */}
-        <header className="flex items-center justify-between p-[0.9rem_1.75rem] bg-[var(--color-bg-secondary)] border-b border-[var(--color-border-light)] shadow-[var(--shadow-sm)] shrink-0">
-          <div className="flex items-baseline gap-[0.75rem]">
-            <h1 className="text-[1.05rem] font-[700] text-[var(--color-text-primary)] tracking-[-0.01em]">AI Battle Arena</h1>
-            <span className="text-[0.78rem] text-[var(--color-text-muted)] font-[400]">Compare · Evaluate · Decide</span>
+        <header className="flex items-center justify-between p-[0.75rem_1rem] md:p-[0.9rem_1.75rem] bg-[var(--color-bg-secondary)] border-b border-[var(--color-border-light)] shadow-[var(--shadow-sm)] shrink-0">
+          <div className="flex items-baseline gap-[0.5rem] md:gap-[0.75rem]">
+            <h1 className="text-[1rem] md:text-[1.05rem] font-[700] text-[var(--color-text-primary)] tracking-[-0.01em]">AI Battle Arena</h1>
+            <span className="hidden sm:inline text-[0.78rem] text-[var(--color-text-muted)] font-[400]">Compare · Evaluate · Decide</span>
           </div>
           <div className="flex items-center gap-[0.75rem]">
             <div className="flex items-center gap-[0.45rem] bg-[var(--color-accent-green-light)] border border-[#b7e4cc] rounded-full px-[0.75rem] py-[0.3rem] text-[0.75rem] font-[500] text-[var(--color-accent-green)]">
@@ -148,16 +148,16 @@ const ArenaLayout = ({
         </header>
 
         {/* Chat area */}
-        <div className="flex-1 overflow-y-auto p-[1.75rem] flex flex-col">
+        <div className="flex-1 overflow-y-auto p-[1rem] md:p-[1.75rem] flex flex-col">
           {!hasStarted ? (
             /* Welcome state */
-            <div className="flex-1 flex items-center justify-center flex-col gap-8 relative min-h-[60vh] [animation:fadeIn_0.3s_ease_both]">
-              <div className="absolute w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(91,141,238,0.06)_0%,rgba(124,107,240,0.04)_50%,transparent_70%)] pointer-events-none" />
-              <div className="text-center max-w-[520px] relative z-10">
+            <div className="flex-1 flex items-center justify-center flex-col gap-6 md:gap-8 relative min-h-[60vh] [animation:fadeIn_0.3s_ease_both]">
+              <div className="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full bg-[radial-gradient(circle,rgba(91,141,238,0.06)_0%,rgba(124,107,240,0.04)_50%,transparent_70%)] pointer-events-none" />
+              <div className="text-center max-w-[520px] relative z-10 px-4">
                 <div className="inline-flex items-center gap-[0.4rem] bg-[var(--color-accent-blue-light)] border border-[#c5d9fb] rounded-full p-[0.3rem_0.85rem] text-[0.75rem] font-[600] text-[var(--color-accent-blue)] mb-[1.1rem] tracking-[0.01em]">⚡ Battle Mode Active</div>
-                <h2 className="text-[2rem] font-[800] text-[var(--color-text-primary)] tracking-[-0.03em] mb-[0.65rem] leading-[1.2]">Ask any coding question</h2>
-                <p className="text-[0.93rem] text-[var(--color-text-muted)] leading-[1.65] mb-[1.75rem]">
-                  Two AI models will compete to give you the best answer.<br />
+                <h2 className="text-[1.5rem] md:text-[2rem] font-[800] text-[var(--color-text-primary)] tracking-[-0.03em] mb-[0.65rem] leading-[1.2]">Ask any coding question</h2>
+                <p className="text-[0.85rem] md:text-[0.93rem] text-[var(--color-text-muted)] leading-[1.65] mb-[1.75rem]">
+                  Two AI models will compete to give you the best answer.<br className="hidden md:block" />
                   An AI judge then scores and picks the winner.
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center">
